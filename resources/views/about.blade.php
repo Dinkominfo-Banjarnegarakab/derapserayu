@@ -621,7 +621,7 @@
             color: #fff;
             background:
                 linear-gradient(105deg, rgba(3, 48, 73, .92), rgba(4, 111, 143, .72) 58%, rgba(8, 173, 213, .48)),
-                url("{{ asset('images/bg-banjarnegara.jpg') }}") center 48% / cover no-repeat;
+                url("{{ asset('images/bg-artikel-sunrise.jpg') }}") center 48% / cover no-repeat;
             box-shadow: 0 24px 56px rgba(7, 63, 94, .16);
         }
         .hero::after {
@@ -844,7 +844,7 @@
             </a>
 
             <a href="{{ route('articles.index') }}">
-                Berita
+                Artikel
             </a>
 
             <a href="{{ route('about') }}" class="active" aria-current="page">
@@ -853,6 +853,10 @@
 
             <a href="{{ route('galeri') }}">
                 Galeri
+            </a>
+
+            <a href="{{ route('komunitas') }}">
+                Komunitas
             </a>
 
             <details class="nav-dropdown">
@@ -1016,7 +1020,7 @@
             <p>Perubahan pola konsumsi media dari media cetak fisik ke media daring mendorong Pemkab Banjarnegara melakukan penyesuaian terhadap Derap Serayu:</p>
             <ul>
                 <li>Digitalisasi Terbitan: Diterbitkan dalam format digital/e-magazine (PDF interaktif) agar lebih mudah diakses oleh publik melalui portal resmi daerah.</li>
-                <li>Integrasi Portal Berita dan Medsos: Jenama Derap Serayu kini dikembangkan menjadi sub-portal berita digital (derapserayu.banjarnegarakab.go.id) dan berkolaborasi dengan platform media sosial resmi Pemkab untuk menyampaikan informasi terkini secara cepat.</li>
+                <li>Integrasi Portal Artikel dan Medsos: Jenama Derap Serayu kini dikembangkan menjadi sub-portal artikel digital (derapserayu.banjarnegarakab.go.id) dan berkolaborasi dengan platform media sosial resmi Pemkab untuk menyampaikan informasi terkini secara cepat.</li>
             </ul>
         </section>
     </main>
@@ -1053,7 +1057,7 @@
                     <h3>Jelajahi</h3>
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('about') }}">Tentang Kami</a>
-                    <a href="{{ route('articles.index') }}">Berita</a>
+                    <a href="{{ route('articles.index') }}">Artikel</a>
                     <a href="{{ route('galeri') }}">Galeri</a>
                 </div>
                 <div class="footer-column">

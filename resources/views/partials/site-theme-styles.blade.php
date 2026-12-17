@@ -98,10 +98,16 @@
     .pagination-wrap span[aria-current],
     .pagination-wrap span[aria-current] span,
     .pagination nav span[aria-current] span,
-    button[type="submit"],
+    button[type="submit"]:not(.resend-btn):not(.act):not(.action-button),
     input[type="submit"] {
         background: var(--site-accent) !important;
         border-color: var(--site-accent) !important;
+    }
+
+    .resend button[type="submit"],
+    .ds-search button[type="submit"] {
+        background: transparent !important;
+        border-color: transparent !important;
     }
 
     .main-nav > a:hover,
@@ -148,7 +154,7 @@
     .hero-main {
         background-image:
             linear-gradient(90deg, rgba(3,43,64,.94), rgba(3,57,80,.62), rgba(3,57,80,.12)),
-            url('{{ $siteSettings['banner_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['banner_path']) : asset('images/bg-sikunir-home.jpg') }}') !important;
+            url('{{ $siteSettings['banner_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['banner_path']) : asset('images/bg-telaga-warna-hero.jpg') }}') !important;
         background-position: center;
         background-size: cover;
     }

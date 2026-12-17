@@ -196,7 +196,7 @@
         ========================== */
 
         .main {
-            min-height: calc(100vh - 124px);
+            min-height: 100vh;
 
             display: flex;
             align-items: center;
@@ -853,113 +853,6 @@
 <body class="auth-page">
 
     <!-- =========================
-         TOP BAR
-    ========================== -->
-
-    <div class="topbar">
-
-        <div class="top-left">
-
-            <span>
-                <i class="fa-solid fa-cloud-sun"></i>
-                24°C
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-solid fa-location-dot"></i>
-                Banjarnegara
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-regular fa-calendar"></i>
-                {{ now()->translatedFormat('l, j F Y') }}
-            </span>
-
-        </div>
-
-        <div class="top-right">
-
-            <span>PPID</span>
-            <span>Layanan Publik</span>
-            <span>Kontak</span>
-
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-facebook-f"></i>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-brands fa-youtube"></i>
-            <i class="fa-brands fa-tiktok"></i>
-
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         NAVBAR
-    ========================== -->
-
-    <nav class="navbar">
-
-        <div class="brand">
-
-            <img
-                src="{{ asset('images/logo-derap-serayu.png') }}"
-                alt="{{ $siteSettings['site_name'] }}"
-            >
-
-        </div>
-
-
-        <div class="nav-menu">
-
-            <a href="/" class="active">
-                Beranda
-            </a>
-
-            <a href="/cerita">
-                Cerita & Budaya
-            </a>
-
-            <a href="/opini">
-                Opini
-            </a>
-
-            <a href="/sosok">
-                Sosok
-            </a>
-
-            <a href="/sudut-kota">
-                Sudut Kota
-            </a>
-
-            <a href="/potensi">
-                Potensi
-            </a>
-
-            <a href="/teknologi">
-                Teknologi
-            </a>
-
-        </div>
-
-
-        @include('partials.search-box')
-
-
-        <button class="menu-btn">
-
-            <i class="fa-solid fa-bars"></i>
-
-        </button>
-
-    </nav>
-
-
-    <!-- =========================
          MAIN
     ========================== -->
 
@@ -1179,7 +1072,7 @@
                         Belum menerima kode?
                         <form action="{{ route('register.penulis.resend') }}" method="POST" style="display:inline;">
                             @csrf
-                            <button type="submit" style="background:none;border:none;color:#08add5;font-weight:700;cursor:pointer;font-size:13px;text-decoration:underline;">
+                            <button type="submit" class="resend-btn" style="background:none;border:none;color:#08add5;font-weight:700;cursor:pointer;font-size:13px;text-decoration:underline;">
                                 Kirim ulang
                             </button>
                         </form>

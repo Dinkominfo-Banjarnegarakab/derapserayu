@@ -650,7 +650,7 @@
                     rgba(3, 54, 50, .94) 0%,
                     rgba(3, 69, 72, .76) 43%,
                     rgba(4, 64, 83, .30) 100%),
-                url("{{ asset('images/bg-dieng-home.jpg') }}");
+                url("{{ asset('images/bg-galeri-senja.jpg') }}");
             background-position: center 48%;
             background-size: cover;
             box-shadow: 0 18px 42px rgba(13, 76, 90, .10);
@@ -2559,7 +2559,7 @@
             </a>
 
             <a href="{{ route('articles.index') }}">
-                Berita
+                Artikel
             </a>
 
             <a href="{{ route('about') }}">
@@ -2568,6 +2568,10 @@
 
             <a href="{{ route('galeri') }}" class="active">
                 Galeri
+            </a>
+
+            <a href="{{ route('komunitas') }}">
+                Komunitas
             </a>
 
             <details class="nav-dropdown">
@@ -2892,7 +2896,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">

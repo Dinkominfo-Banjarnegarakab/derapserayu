@@ -61,7 +61,7 @@ class HomeController extends Controller
                 'count' => (int) $article->articles_count,
                 'icon' => match (mb_strtolower($article->category)) {
                     'pemerintahan' => 'fa-landmark',
-                    'berita' => 'fa-newspaper',
+                    'berita', 'artikel' => 'fa-newspaper',
                     'cerita & budaya', 'budaya', 'cerita' => 'fa-wand-magic-sparkles',
                     'wisata', 'destinasi wisata', 'potensi' => 'fa-location-dot',
                     'pengumuman' => 'fa-bullhorn',
@@ -70,6 +70,7 @@ class HomeController extends Controller
                     'sosok' => 'fa-user',
                     'teknologi' => 'fa-microchip',
                     'humor' => 'fa-face-laugh',
+                    'komunitas' => 'fa-people-group',
                     default => 'fa-layer-group',
                 },
             ]);

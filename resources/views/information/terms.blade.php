@@ -1912,7 +1912,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('about') }}">
@@ -1921,6 +1921,10 @@
 
                 <a href="{{ route('galeri') }}">
                     Galeri
+                </a>
+
+                <a href="{{ route('komunitas') }}">
+                    Komunitas
                 </a>
 
                 <details class="nav-dropdown">
@@ -1962,8 +1966,8 @@
                         type="search"
                         name="q"
                         value="{{ old('q', request('q')) }}"
-                        placeholder="Cari berita, topik, atau kata kunci..."
-                        aria-label="Cari berita, topik, atau kata kunci"
+                        placeholder="Cari artikel, topik, atau kata kunci..."
+                        aria-label="Cari artikel, topik, atau kata kunci"
                         maxlength="100"
                     >
                 </form>
@@ -2214,7 +2218,7 @@
                 </div>
 
                 <p>
-                    Isi berita dan informasi dapat diperbarui. Jika menemukan
+                    Isi artikel dan informasi dapat diperbarui. Jika menemukan
                     informasi yang perlu ditinjau, sampaikan melalui kanal
                     kontak resmi Pemerintah Kabupaten Banjarnegara. Ketentuan
                     pada halaman ini juga dapat diperbarui ketika fitur atau
@@ -2371,7 +2375,7 @@
                     </a>
 
                     <a href="{{ route('articles.index') }}">
-                        Berita
+                        Artikel
                     </a>
 
                 </div>

@@ -1848,7 +1848,7 @@
             </a>
 
             <a href="{{ route('articles.index') }}">
-                Berita
+                Artikel
             </a>
 
             <a href="{{ route('about') }}">
@@ -1857,6 +1857,10 @@
 
             <a href="{{ route('galeri') }}">
                 Galeri
+            </a>
+
+            <a href="{{ route('komunitas') }}">
+                Komunitas
             </a>
 
             <details class="nav-dropdown">
@@ -1898,8 +1902,8 @@
                     type="search"
                     name="q"
                     value="{{ old('q', request('q')) }}"
-                    placeholder="Cari berita, topik, atau kata kunci..."
-                    aria-label="Cari berita, topik, atau kata kunci"
+                    placeholder="Cari artikel, topik, atau kata kunci..."
+                    aria-label="Cari artikel, topik, atau kata kunci"
                     maxlength="100"
                 >
             </form>
@@ -2271,7 +2275,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
             </div>

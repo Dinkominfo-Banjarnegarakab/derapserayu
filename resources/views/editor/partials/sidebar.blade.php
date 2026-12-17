@@ -51,6 +51,11 @@
             <i class="fa-solid fa-clipboard-check"></i>
             <span>Tinjauan Artikel</span>
         </a>
+        <a href="{{ auth()->user()->role === 'admin' ? route('admin.komunitas.index') : route('editor.komunitas.index') }}"
+           class="nav-link {{ request()->routeIs('admin.komunitas.*', 'editor.komunitas.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Komunitas</span>
+        </a>
         <div class="sidebar-label">Akun</div>
         <a href="{{ route('editor.profile') }}"
            class="nav-link {{ request()->routeIs('editor.profile', 'admin.profile') ? 'active' : '' }}">

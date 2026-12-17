@@ -31,7 +31,7 @@ class SiteSetting extends Model
         'youtube_url' => 'https://www.youtube.com/@pemkabbanjarnegara',
         'tiktok_url' => 'https://www.tiktok.com/@pemkabbanjarnegara',
         'x_url' => 'https://x.com/pemkab_bna',
-        'footer_description' => 'Media informasi dan cerita Banjarnegara yang menghadirkan berita, budaya, wisata, potensi, serta kisah dari masyarakat.',
+        'footer_description' => 'Media informasi dan cerita Banjarnegara yang menghadirkan artikel, budaya, wisata, potensi, serta kisah dari masyarakat.',
         'footer_quote' => 'Dari gunung hingga lembah, setiap sudut Banjarnegara punya cerita.',
         'footer_copyright' => 'Semua hak dilindungi.',
     ];

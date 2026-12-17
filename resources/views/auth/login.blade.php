@@ -335,7 +335,7 @@
                     rgba(3, 48, 68, .06)
                 ),
 
-                url('{{ $siteSettings['login_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['login_bg_image_path']) : asset('images/bg-kawahsikidang-login.jpg') }}');
+                url('{{ $siteSettings['login_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['login_bg_image_path']) : asset('images/bg-kawahsikidang-daftar.jpg') }}');
 
             background-size: cover;
 
@@ -1615,20 +1615,6 @@
                         <i class="fa-solid fa-arrow-right"></i>
 
                     </button>
-
-
-                    <!-- DIVIDER -->
-
-                    <div class="divider-login">
-
-                        atau
-
-                    </div>
-
-                    <a href="{{ route('google.redirect') }}" class="google-login">
-                        <i class="fa-brands fa-google" aria-hidden="true"></i>
-                        Masuk dengan Google
-                    </a>
 
 
                     <!-- REGISTER -->

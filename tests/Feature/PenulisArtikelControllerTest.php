@@ -33,7 +33,7 @@ class PenulisArtikelControllerTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_writer_registration_creates_account_and_starts_session(): void
+    public function test_writer_registration_creates_account_and_starts_session_after_otp_verification(): void
     {
         $response = $this->post(route('register.penulis.store'), [
             'nama' => 'Nadia Penulis',
@@ -46,7 +46,15 @@ class PenulisArtikelControllerTest extends TestCase
             'terms' => '1',
         ]);
 
-        $response->assertRedirect(route('penulis.dashboard'));
+        $response->assertRedirect(route('register.penulis.verifikasi'))
+            ->assertSessionHas('pending_writer_registration.otp');
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'nadia@example.com']);
+        $this->get(route('register.penulis.verifikasi'))->assertOk();
+
+        $this->post(route('register.penulis.verify'), [
+            'otp' => session('pending_writer_registration.otp'),
+        ])->assertRedirect(route('register.penulis.selesai'));
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
             'email' => 'nadia@example.com',

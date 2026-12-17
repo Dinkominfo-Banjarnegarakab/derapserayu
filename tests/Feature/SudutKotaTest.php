@@ -123,9 +123,10 @@ class SudutKotaTest extends TestCase
     {
         $response = $this->get(route('sudut-kota'));
 
-        $response->assertOk()
-            ->assertSee('Belum Ada Cerita Unggulan')
-            ->assertSee('Belum Ada Artikel Ditemukan');
+        $response->assertOk()->assertSee('Belum Ada Cerita Unggulan');
+
+        $this->get(route('sudut-kota', ['q' => 'Taman']))
+            ->assertOk()->assertSee('Tidak Ada Artikel Ditemukan');
     }
 
     private function createSudutKotaArticle(User $author, array $attributes = []): Article

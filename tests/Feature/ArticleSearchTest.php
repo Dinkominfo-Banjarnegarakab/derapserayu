@@ -64,6 +64,21 @@ class ArticleSearchTest extends TestCase
             ->assertSee('action="'.route('humor').'"', false);
     }
 
+    public function test_general_article_filter_includes_legacy_and_new_categories(): void
+    {
+        $this->makeArticle(['title' => 'Berita Arsip Uji', 'category' => 'Berita']);
+        $this->makeArticle(['title' => 'Artikel Umum Uji', 'category' => 'Artikel']);
+        $this->makeArticle(['title' => 'Opini Redaksi Uji', 'category' => 'Opini']);
+
+        foreach (['Berita', 'Artikel'] as $category) {
+            $this->get(route('articles.index', ['category' => $category]))
+                ->assertOk()
+                ->assertSee('Berita Arsip Uji')
+                ->assertSee('Artikel Umum Uji')
+                ->assertDontSee('Opini Redaksi Uji');
+        }
+    }
+
     public function test_category_search_only_returns_articles_from_that_category(): void
     {
         $this->makeArticle(['title' => 'Tradisi Jaran Kepang', 'category' => 'Cerita & Budaya']);

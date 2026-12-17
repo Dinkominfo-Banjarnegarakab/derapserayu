@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Community;
 use App\Models\User;
 use App\Services\ArticleContentSanitizer;
 use Illuminate\Database\Eloquent\Collection;
@@ -156,8 +157,9 @@ class PenulisArtikelController extends Controller
     {
         $routePrefix = $this->routePrefix($request);
         $notifikasiPenulis = $this->writerNotifications($request);
+        $approvedCommunities = Community::approved()->orderBy('name')->get(['id', 'name']);
 
-        return view('penulis.create', compact('notifikasiPenulis', 'routePrefix'));
+        return view('penulis.create', compact('notifikasiPenulis', 'routePrefix', 'approvedCommunities'));
     }
 
     public function store(Request $request, ArticleContentSanitizer $sanitizer): RedirectResponse
@@ -204,8 +206,9 @@ class PenulisArtikelController extends Controller
 
         $routePrefix = $this->routePrefix($request);
         $notifikasiPenulis = $this->writerNotifications($request);
+        $approvedCommunities = Community::approved()->orderBy('name')->get(['id', 'name']);
 
-        return view('penulis.create', compact('article', 'notifikasiPenulis', 'routePrefix'));
+        return view('penulis.create', compact('article', 'notifikasiPenulis', 'routePrefix', 'approvedCommunities'));
     }
 
     public function downloadDocument(Request $request, Article $article)
@@ -257,6 +260,9 @@ class PenulisArtikelController extends Controller
         $removeImage = $request->boolean('remove_cover_image') && ! $request->hasFile('cover_image');
 
         $articleAttributes = $this->articleAttributes($validated, $request);
+        if (! array_key_exists('community_id', $validated)) {
+            unset($articleAttributes['community_id']);
+        }
 
         if ($this->canManageAllArticles($request)) {
             unset($articleAttributes['author_name']);
@@ -350,11 +356,16 @@ class PenulisArtikelController extends Controller
             'summary' => ['required', 'string', 'max:500'],
             'category' => [
                 'required',
-                Rule::in(['Berita', 'Cerita & Budaya', 'Opini', 'Sosok', 'Sudut Kota', 'Potensi', 'Teknologi', 'Humor']),
+                Rule::in(['Artikel', 'Berita', 'Cerita & Budaya', 'Opini', 'Sosok', 'Sudut Kota', 'Potensi', 'Teknologi', 'Humor', 'Komunitas']),
             ],
             'kecamatan' => [
                 'required',
                 Rule::in(config('kecamatan', [])),
+            ],
+            'community_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('communities', 'id')->where('status', 'approved'),
             ],
             'status' => ['required', Rule::in($allowedStatuses)],
             'document_method' => ['required', Rule::in(['write', 'upload'])],
@@ -380,6 +391,7 @@ class PenulisArtikelController extends Controller
     private function articleAttributes(array $validated, Request $request): array
     {
         return [
+            'community_id' => $validated['community_id'] ?? null,
             'title' => $validated['title'],
             'summary' => $validated['summary'],
             'category' => $validated['category'],

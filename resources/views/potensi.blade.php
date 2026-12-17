@@ -2137,9 +2137,10 @@
 
         <nav class="sosok-main-nav" aria-label="Navigasi utama">
             <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('articles.index') }}">Berita</a>
+            <a href="{{ route('articles.index') }}">Artikel</a>
             <a href="{{ route('about') }}">Tentang Kami</a>
             <a href="{{ route('galeri') }}">Galeri</a>
+            <a href="{{ route('komunitas') }}">Komunitas</a>
             <details class="sosok-nav-dropdown">
                 <summary><i class="fa-solid fa-water" aria-hidden="true"></i> Jelajahi <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                 <div class="sosok-nav-dropdown-menu">
@@ -2466,7 +2467,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">

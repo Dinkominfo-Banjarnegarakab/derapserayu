@@ -300,7 +300,7 @@
 
         .verification-page {
 
-            min-height: calc(100vh - 124px);
+            min-height: 100vh;
 
             position: relative;
 
@@ -662,6 +662,8 @@
 
             width: 100%;
 
+            padding-right: 68px;
+
             margin-bottom: 24px;
         }
 
@@ -716,7 +718,7 @@
 
             color: #a0b7c1;
 
-            font-size: 9px;
+            font-size: 11px;
 
             font-weight: 500;
         }
@@ -877,7 +879,7 @@
 
             color: #8aa1ab;
 
-            font-size: 9px;
+            font-size: 12px;
 
         }
 
@@ -913,7 +915,7 @@
 
             color: white;
 
-            font-size: 11px;
+            font-size: 13px;
 
             font-weight: 700;
 
@@ -960,7 +962,7 @@
 
             margin-top: 14px;
 
-            font-size: 9px;
+            font-size: 12px;
 
             color: #839ba5;
         }
@@ -971,15 +973,19 @@
 
             background: transparent;
 
-            color: #078fba;
+            padding: 0;
 
-            font-size: 9px;
+            color: #08add5;
+
+            font-size: 12px;
 
             font-weight: 700;
 
+            text-decoration: underline;
+
             cursor: pointer;
 
-            margin-left: 3px;
+            margin-left: 4px;
         }
 
         .resend button:hover {
@@ -1014,7 +1020,7 @@
 
             color: #829aa5;
 
-            font-size: 9px;
+            font-size: 12px;
 
             transition: .2s;
         }
@@ -1042,7 +1048,7 @@
 
             color: #a0b0b7;
 
-            font-size: 8px;
+            font-size: 11px;
         }
 
         .security i {
@@ -1153,7 +1159,7 @@
 
             .verification-page {
 
-                min-height: calc(100vh - 72px);
+                min-height: 100vh;
 
                 padding: 30px 16px;
             }
@@ -1238,143 +1244,6 @@
 
 <body class="auth-page">
 
-
-    <!-- =====================================================
-         TOP BAR
-    ====================================================== -->
-
-    <div class="topbar">
-
-        <div class="top-left">
-
-            <span>
-                <i class="fa-solid fa-cloud-sun"></i>
-                24°C
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-solid fa-location-dot"></i>
-                Banjarnegara
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-regular fa-calendar"></i>
-                {{ now()->translatedFormat('l, j F Y') }}
-            </span>
-
-        </div>
-
-
-        <div class="top-right">
-
-            <a href="#">
-                <i class="fa-solid fa-circle-info"></i>
-                PPID
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-globe"></i>
-                Layanan Publik
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-envelope"></i>
-                Kontak
-            </a>
-
-            <a href="#">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-
-            <a href="#">
-                <i class="fa-brands fa-facebook-f"></i>
-            </a>
-
-            <a href="#">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
-
-    <nav class="navbar">
-
-
-        <a href="/" class="logo">
-
-            <img
-                src="{{ asset('images/logo-derap-serayu.png') }}"
-                alt="{{ $siteSettings['site_name'] }}"
-            >
-
-        </a>
-
-
-
-        <div class="nav-menu">
-
-            <a href="/" class="active">
-                Beranda
-            </a>
-
-            <a href="/cerita">
-                Cerita & Budaya
-            </a>
-
-            <a href="/opini">
-                Opini
-            </a>
-
-            <a href="/sosok">
-                Sosok
-            </a>
-
-            <a href="/sudut-kota">
-                Sudut Kota
-            </a>
-
-            <a href="/potensi">
-                Potensi
-            </a>
-
-            <a href="/teknologi">
-                Teknologi
-            </a>
-
-        </div>
-
-
-
-        <div class="nav-right">
-
-            @include('partials.search-box')
-
-
-            <button class="menu-btn">
-
-                Menu
-
-                <i class="fa-solid fa-bars"></i>
-
-            </button>
-
-        </div>
-
-    </nav>
-
-
-
     <!-- =====================================================
          VERIFICATION PAGE
     ====================================================== -->
@@ -1446,7 +1315,7 @@
                         </small>
 
                         <strong>
-                            annisa******@gmail.com
+                            {{ $maskedEmail ?? ($email ?? 'alamat email Anda') }}
                         </strong>
 
                     </div>
@@ -1621,7 +1490,7 @@
                     Tidak menerima kode?
                     <form action="{{ route('register.pembaca.resend') }}" method="POST" style="display:inline;">
                         @csrf
-                        <button type="submit" style="background:none;border:none;color:#08add5;font-weight:700;cursor:pointer;font-size:13px;text-decoration:underline;">
+                        <button type="submit" class="resend-btn">
                             Kirim ulang
                         </button>
                     </form>

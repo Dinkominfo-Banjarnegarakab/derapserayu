@@ -27,6 +27,10 @@
                     <i class="fa-solid fa-clipboard-check"></i>
                     <span>Tinjauan Artikel</span>
                 </a>
+                <a href="{{ route('editor.komunitas.index') }}" class="nav-link {{ request()->routeIs('editor.komunitas.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Komunitas</span>
+                </a>
                 <a href="{{ route('editor.profile') }}" class="nav-link">
                     <i class="fa-solid fa-user"></i>
                     <span>Profil Saya</span>
@@ -51,6 +55,10 @@
                 <a href="{{ route('penulis.articles.index', ['status' => 'review']) }}" class="nav-link {{ request()->routeIs('penulis.articles.index') && request()->query('status') === 'review' ? 'active' : '' }}">
                     <i class="fa-regular fa-clock"></i>
                     <span>Menunggu Tinjauan</span>
+                </a>
+                <a href="{{ route('penulis.komunitas.index') }}" class="nav-link {{ request()->routeIs('penulis.komunitas.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Komunitas</span>
                 </a>
                 <a href="{{ url('/') }}" target="_blank" class="nav-link">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>

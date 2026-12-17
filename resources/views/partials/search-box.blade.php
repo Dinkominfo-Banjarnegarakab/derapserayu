@@ -60,6 +60,6 @@
 
 <form class="ds-search" action="{{ $action ?? route('articles.index') }}" method="GET" role="search" aria-label="Cari artikel">
     <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari berita, topik, atau kata kunci..." aria-label="Cari berita, topik, atau kata kunci" maxlength="100">
+    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari artikel, topik, atau kata kunci..." aria-label="Cari artikel, topik, atau kata kunci" maxlength="100">
 </form>
 @include('partials.search-script')

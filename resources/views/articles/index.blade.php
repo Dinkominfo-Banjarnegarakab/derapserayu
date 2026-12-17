@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $category !== '' ? $category : ($searchTerm !== '' ? 'Hasil Pencarian' : 'Berita Terbaru') }} | {{ $siteSettings['site_name'] }}</title>
-    <meta name="description" content="Jelajahi berita dan cerita terbaru dari Banjarnegara di Derap Serayu.">
+    <title>{{ $category !== '' ? $category : ($searchTerm !== '' ? 'Hasil Pencarian' : 'Artikel Terbaru') }} | {{ $siteSettings['site_name'] }}</title>
+    <meta name="description" content="Jelajahi artikel dan cerita terbaru dari Banjarnegara di Derap Serayu.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -634,7 +634,7 @@
             color: #fff;
             background:
                 linear-gradient(105deg, rgba(3, 48, 73, .92), rgba(4, 111, 143, .72) 58%, rgba(8, 173, 213, .48)),
-                url("{{ asset('images/bg-banjarnegara.jpg') }}") center 48% / cover no-repeat;
+                url("{{ asset('images/bg-artikel-sunrise.jpg') }}") center 48% / cover no-repeat;
             box-shadow: 0 24px 56px rgba(7, 63, 94, .16);
         }
         .hero::after {
@@ -1110,8 +1110,8 @@
                 Beranda
             </a>
 
-            <a href="{{ route('articles.index') }}" class="active">
-                Berita
+            <a href="{{ route('articles.index') }}" class="{{ ($category ?? '') !== 'Komunitas' ? 'active' : '' }}">
+                Artikel
             </a>
 
             <a href="{{ route('about') }}">
@@ -1120,6 +1120,10 @@
 
             <a href="{{ route('galeri') }}">
                 Galeri
+            </a>
+
+            <a href="{{ route('komunitas') }}" class="{{ ($category ?? '') === 'Komunitas' ? 'active' : '' }}">
+                Komunitas
             </a>
 
             <details class="nav-dropdown">
@@ -1169,8 +1173,8 @@
                     type="search"
                     name="q"
                     value="{{ old('q', request('q')) }}"
-                    placeholder="Cari berita, topik, atau kata kunci..."
-                    aria-label="Cari berita, topik, atau kata kunci"
+                    placeholder="Cari artikel, topik, atau kata kunci..."
+                    aria-label="Cari artikel, topik, atau kata kunci"
                     maxlength="100"
                 >
             </form>
@@ -1270,7 +1274,7 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">Derap Serayu</p>
-                    <h2 id="articles-heading">{{ $kecamatan !== '' ? 'Artikel Kecamatan '.$kecamatan : ($searchTerm !== '' || $category !== '' ? 'Jelajahi Hasil' : 'Berita Pilihan untuk Anda') }}</h2>
+                    <h2 id="articles-heading">{{ $kecamatan !== '' ? 'Artikel Kecamatan '.$kecamatan : ($searchTerm !== '' || $category !== '' ? 'Jelajahi Hasil' : 'Artikel Pilihan untuk Anda') }}</h2>
                 </div>
                 @if ($articles->isNotEmpty())
                     <span class="section-count">{{ $articles->total() }} artikel tersedia</span>
@@ -1297,11 +1301,11 @@
             @if ($articles->isEmpty())
                 <div class="empty">
                     <div class="empty-icon"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></div>
-                    <h3>{{ $searchTerm !== '' || $category !== '' ? 'Belum menemukan berita yang cocok' : 'Berita baru sedang disiapkan' }}</h3>
+                    <h3>{{ $searchTerm !== '' || $category !== '' ? 'Belum menemukan artikel yang cocok' : 'Artikel baru sedang disiapkan' }}</h3>
                     <p>{{ $searchTerm !== '' || $category !== '' ? 'Tidak ada artikel yang cocok dengan pencarian atau kategori yang dipilih. Coba kata kunci lain atau hapus filter untuk melihat artikel yang tersedia.' : 'Saat ini belum ada artikel yang diterbitkan. Silakan kembali lagi untuk membaca kabar terbaru dari Banjarnegara.' }}</p>
                     <div class="empty-actions">
                         @if ($searchTerm !== '' || $category !== '')
-                            <a class="primary" href="{{ route('articles.index') }}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Lihat semua berita</a>
+                            <a class="primary" href="{{ route('articles.index') }}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Lihat semua artikel</a>
                         @endif
                         <a href="{{ route('home') }}"><i class="fa-solid fa-house" aria-hidden="true"></i> Kembali ke beranda</a>
                     </div>
@@ -1360,7 +1364,7 @@
                     <h4>Jelajahi</h4>
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('about') }}">Tentang Kami</a>
-                    <a href="{{ route('articles.index') }}">Berita</a>
+                    <a href="{{ route('articles.index') }}">Artikel</a>
                     <a href="{{ route('galeri') }}">Galeri</a>
                 </div>
 

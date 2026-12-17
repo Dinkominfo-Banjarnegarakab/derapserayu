@@ -2261,7 +2261,7 @@
                 @elseif ($routePrefix === 'editor')
                     TULIS ARTIKEL
                 @else
-                    TULIS BERITA BARU
+                    TULIS ARTIKEL BARU
                 @endif
             </h1>
             <p class="subtitle">
@@ -2367,7 +2367,7 @@
 
                         <div id="articleEditor" class="editor-area" contenteditable="true"
                              role="textbox" aria-multiline="true"
-                             data-placeholder="Mulai tulis cerita atau berita di sini..."></div>
+                             data-placeholder="Mulai tulis cerita atau artikel di sini..."></div>
 
                         <p class="editor-note">
                             <i class="fa-solid fa-circle-info"></i>
@@ -2513,11 +2513,25 @@
 
                     <div class="field">
                         <label for="category"><i class="fa-regular fa-folder-open"></i> Kategori <span class="required">*</span></label>
+                        @php($selectedCategory = old('category', $article->category ?? request()->query('category', '')))
+                        @php($generalCategory = $selectedCategory === 'Berita' ? 'Berita' : 'Artikel')
                         <select id="category" name="category" class="control" required>
                             <option value="">Pilih Kategori</option>
-                            @foreach(['Berita','Cerita & Budaya','Opini','Sosok','Sudut Kota','Potensi','Teknologi','Humor'] as $category)
-                                <option value="{{ $category }}" @selected(old('category', $article->category ?? '') === $category)>
-                                    {{ $category }}
+                            @foreach([$generalCategory,'Cerita & Budaya','Opini','Sosok','Sudut Kota','Potensi','Teknologi','Humor','Komunitas'] as $category)
+                                <option value="{{ $category }}" @selected($selectedCategory === $category)>
+                                    {{ $category === 'Berita' ? 'Artikel' : $category }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="community_id"><i class="fa-solid fa-people-group"></i> Komunitas (Opsional)</label>
+                        <select id="community_id" name="community_id" class="control">
+                            <option value="">-- Tanpa Komunitas / Artikel Umum --</option>
+                            @foreach(($approvedCommunities ?? collect()) as $communityOption)
+                                <option value="{{ $communityOption->id }}" @selected((string) old('community_id', $article->community_id ?? request()->query('community_id', '')) === (string) $communityOption->id)>
+                                    {{ $communityOption->name }}
                                 </option>
                             @endforeach
                         </select>

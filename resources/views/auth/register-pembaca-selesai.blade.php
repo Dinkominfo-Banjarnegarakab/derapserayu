@@ -28,8 +28,8 @@
             background:
                 linear-gradient(
                     90deg,
-                    rgba(3,48,68,.18),
-                    rgba(3,48,68,.05)
+                    rgba(3,48,68,.55),
+                    rgba(3,48,68,.22)
                 ),
                 url('{{ $siteSettings['register_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['register_bg_image_path']) : asset('images/bg-dieng-register.jpg') }}')
                 center center / cover no-repeat fixed;
@@ -88,8 +88,9 @@
         }
 
         .brand img {
-            width: 43px;
-            height: 43px;
+            height: 42px;
+            width: auto;
+            max-width: 190px;
             object-fit: contain;
         }
 
@@ -165,7 +166,7 @@
         ========================== */
 
         .main {
-            min-height: calc(100vh - 118px);
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -211,17 +212,20 @@
             font-size: clamp(40px, 5vw, 60px);
             line-height: 1.05;
             margin-bottom: 20px;
+            text-shadow: 0 2px 14px rgba(3, 40, 58, 0.45);
         }
 
         .left-content h1 span {
             color: #68d9f5;
+            text-shadow: 0 2px 14px rgba(3, 40, 58, 0.55);
         }
 
         .left-content p {
             max-width: 400px;
-            color: #d9e9ef;
+            color: #e6f2f6;
             line-height: 1.8;
             font-size: 14px;
+            text-shadow: 0 1px 8px rgba(3, 40, 58, 0.4);
         }
 
         .quote {
@@ -524,89 +528,6 @@
 
 <body class="auth-page">
 
-    <!-- TOP BAR -->
-    <div class="topbar">
-        <div class="top-left">
-
-            <span>
-                <i class="fa-solid fa-cloud-sun"></i>
-                24°C
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-solid fa-location-dot"></i>
-                Banjarnegara
-            </span>
-
-            <div class="divider"></div>
-
-            <span>
-                <i class="fa-regular fa-calendar"></i>
-                {{ now()->translatedFormat('l, j F Y') }}
-            </span>
-
-        </div>
-
-
-        <div class="top-right">
-            <div>PPID</div>
-            <div>Layanan Publik</div>
-            <div>Kontak</div>
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-facebook-f"></i>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-brands fa-youtube"></i>
-            <i class="fa-brands fa-tiktok"></i>
-        </div>
-    </div>
-
-    <!-- NAVBAR -->
-    <nav class="navbar">
-
-        <div class="brand">
-            <img src="{{ asset('images/logo-derap-serayu.png') }}" alt="{{ $siteSettings['site_name'] }}">
-        </div>
-
-        <div class="nav-menu">
-            <a href="/" class="active">
-                Beranda
-            </a>
-
-            <a href="/cerita">
-                Cerita & Budaya
-            </a>
-
-            <a href="/opini">
-                Opini
-            </a>
-
-            <a href="/sosok">
-                Sosok
-            </a>
-
-            <a href="/sudut-kota">
-                Sudut Kota
-            </a>
-
-            <a href="/potensi">
-                Potensi
-            </a>
-
-            <a href="/teknologi">
-                Teknologi
-            </a>
-        </div>
-
-        @include('partials.search-box')
-
-        <button class="menu-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-    </nav>
-
     <!-- MAIN -->
     <main class="main">
 
@@ -676,7 +597,7 @@
 
                 <a href="{{ route('home') }}" style="text-decoration: none;">
                     <button class="btn-login">
-                        Mulai Jelajahi Berita
+                        Mulai Jelajahi Artikel
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </a>

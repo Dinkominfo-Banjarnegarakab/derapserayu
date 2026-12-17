@@ -68,7 +68,7 @@
                     rgba(232, 249, 254, .90) 45%,
                     rgba(244, 251, 253, .98) 100%
                 ),
-                url("{{ asset('images/dawet.jpg') }}");
+                url("{{ asset('images/bg-humor-tradisi.jpg') }}");
             background-size: cover;
             background-position: center top;
             z-index: -1;
@@ -95,47 +95,64 @@
            TOPBAR
         ========================================================= */
         .topbar {
-            height: 36px;
-            background: #064d6b;
-            color: white;
+            height: 38px;
+            background: #063f60;
+            color: #fff;
+            position: relative;
+            z-index: 100;
+        }
+
+        .topbar-inner {
+            width: min(1300px, calc(100% - 40px));
+            height: 100%;
+            margin: auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 6.5%;
             font-size: 10px;
-            position: relative;
-            z-index: 100;
+            font-weight: 600;
         }
 
         .topbar-left,
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 17px;
         }
 
         .topbar-item {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .topbar-item i {
+            color: #72e3fa;
+        }
+
+        .topbar-weather-icon {
+            font-size: 12px;
         }
 
         .topbar-divider {
             width: 1px;
-            height: 15px;
+            height: 13px;
             background: rgba(255, 255, 255, .25);
         }
 
         .topbar-right a {
-            color: white;
-            transition: color .2s;
+            color: #fff;
+            text-decoration: none;
+            opacity: .88;
+            transition: .2s;
             display: inline-flex;
             align-items: center;
             gap: 5px;
         }
 
         .topbar-right a:hover {
-            color: var(--cyan-light);
+            color: #72e3fa;
         }
 
         /* =========================================================
@@ -1901,25 +1918,48 @@
 <body>
     {{-- TOPBAR INFORMASI & CUACA --}}
     <div class="topbar">
-        <div class="topbar-left">
-            <div class="topbar-item">
-                <i class="fa-solid fa-location-dot" style="color: var(--cyan-light);"></i>
-                <span>Banjarnegara, Jawa Tengah</span>
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <div class="topbar-item">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Banjarnegara
+                </div>
+                <div class="topbar-item" id="weatherWidget">
+                    <span id="weatherIcon" class="topbar-weather-icon" aria-hidden="true">🌤️</span>
+                    <span id="weatherTemp">--°C</span>
+                </div>
+                <div class="topbar-divider" aria-hidden="true"></div>
+                <div class="topbar-item">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    {{ now()->locale('id')->translatedFormat('l, j F Y') }}
+                </div>
             </div>
-            <div class="topbar-divider"></div>
-            <div class="topbar-item" id="weatherWidget">
-                <span id="weatherIcon">🌤️</span>
-                <span id="weatherTemp">24°C</span>
-                <span style="opacity: 0.7;">&bull; Berawan Sejuk</span>
+            <div class="topbar-right" aria-label="Tautan layanan dan media sosial">
+                <a href="https://ppid.banjarnegarakab.go.id/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-regular fa-newspaper" aria-hidden="true"></i> PPID
+                </a>
+                <a href="https://www.instagram.com/mpp.banjarnegara/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i> Layanan Publik
+                </a>
+                <a href="https://banjarnegarakab.go.id/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i> Kontak
+                </a>
+                <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram Pemerintah Kabupaten Banjarnegara" title="Instagram">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook Pemerintah Kabupaten Banjarnegara" title="Facebook">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube Pemerintah Kabupaten Banjarnegara" title="YouTube">
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                </a>
+                <a href="{{ $siteSettings['x_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="X Pemerintah Kabupaten Banjarnegara" title="X">
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                </a>
+                <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok Pemerintah Kabupaten Banjarnegara" title="TikTok">
+                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                </a>
             </div>
-        </div>
-
-        <div class="topbar-right">
-            <a href="{{ route('home') }}"><i class="fa-solid fa-house"></i> Beranda</a>
-            <div class="topbar-divider"></div>
-            <a href="{{ route('articles.index') }}"><i class="fa-regular fa-newspaper"></i> Indeks Berita</a>
-            <div class="topbar-divider"></div>
-            <a href="{{ route('about') }}"><i class="fa-solid fa-circle-info"></i> Redaksi</a>
         </div>
     </div>
 
@@ -1937,9 +1977,10 @@
 
             <nav class="sosok-main-nav" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}">Beranda</a>
-                <a href="{{ route('articles.index') }}">Berita</a>
+                <a href="{{ route('articles.index') }}">Artikel</a>
                 <a href="{{ route('about') }}">Tentang Kami</a>
                 <a href="{{ route('galeri') }}">Galeri</a>
+                <a href="{{ route('komunitas') }}">Komunitas</a>
                 <details class="sosok-nav-dropdown">
                     <summary><i class="fa-solid fa-water" aria-hidden="true"></i> Jelajahi <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                     <div class="sosok-nav-dropdown-menu">
@@ -2153,7 +2194,7 @@
                 <p>Menjaga kewarasan dan kerukunan lewat obrolan santai, canda tawa sehat, dan kebersamaan hangat di sepanjang aliran Sungai Serayu.</p>
             </div>
             <a href="{{ route('articles.index') }}" class="discover-btn">
-                Eksplorasi Semua Berita <i class="fa-solid fa-arrow-right"></i>
+                Eksplorasi Semua Artikel <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </section>
@@ -2221,7 +2262,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">
