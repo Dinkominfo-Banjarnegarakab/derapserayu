@@ -1997,9 +1997,10 @@
 
             <nav class="sosok-main-nav" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}">Beranda</a>
-                <a href="{{ route('articles.index') }}">Berita</a>
+                <a href="{{ route('articles.index') }}">Artikel</a>
                 <a href="{{ route('about') }}">Tentang Kami</a>
                 <a href="{{ route('galeri') }}">Galeri</a>
+                <a href="{{ route('komunitas') }}">Komunitas</a>
                 <details class="sosok-nav-dropdown">
                     <summary><i class="fa-solid fa-water" aria-hidden="true"></i> Jelajahi <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                     <div class="sosok-nav-dropdown-menu">
@@ -2163,7 +2164,7 @@
                     @elseif($searchTerm)
                         Pencarian: &ldquo;{{ $searchTerm }}&rdquo;
                     @else
-                        Jelajahi Berita & Inovasi
+                        Jelajahi Artikel & Inovasi
                     @endif
                 </h3>
             </div>
@@ -2207,7 +2208,7 @@
                 <p>Mari dukung talenta muda, pemanfaatan riset teknologi tepat guna, dan peningkatan literasi digital demi masa depan daerah yang semakin maju.</p>
             </div>
             <a href="{{ route('articles.index') }}" class="discover-btn">
-                Eksplorasi Semua Berita <i class="fa-solid fa-arrow-right"></i>
+                Eksplorasi Semua Artikel <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </section>
@@ -2275,7 +2276,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">

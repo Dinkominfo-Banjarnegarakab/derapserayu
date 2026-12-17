@@ -15,14 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => bcrypt('password'),
-            ]
-        );
+        foreach (config('seeding.staff') as $role => $credentials) {
+            if (blank($credentials['email']) || blank($credentials['password'])) {
+                continue;
+            }
 
-        $this->call(ArticleSeeder::class);
+            User::firstOrCreate(['email' => $credentials['email']], [
+                'name' => $credentials['name'],
+                'username' => $role,
+                'role' => $role,
+                'password' => $credentials['password'],
+                'is_active' => true,
+            ]);
+        }
     }
 }

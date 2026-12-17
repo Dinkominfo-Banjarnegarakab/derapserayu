@@ -139,12 +139,12 @@ class ReaderAccountControllerTest extends TestCase
             ->assertSee($article->title);
     }
 
-    public function test_admin_profile_links_to_reader_saved_articles(): void
+    public function test_admin_can_open_saved_articles_from_the_public_homepage(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
         $this->actingAs($admin)
-            ->get(route('admin.profile'))
+            ->get(route('home'))
             ->assertOk()
             ->assertSee(route('pembaca.saved.index'), false)
             ->assertSee('Artikel Tersimpan');

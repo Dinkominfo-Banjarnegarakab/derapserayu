@@ -123,9 +123,10 @@ class TeknologiTest extends TestCase
     {
         $response = $this->get(route('teknologi'));
 
-        $response->assertOk()
-            ->assertSee('Belum Ada Teknologi Unggulan')
-            ->assertSee('Belum Ada Artikel Ditemukan');
+        $response->assertOk()->assertSee('Belum Ada Teknologi Unggulan');
+
+        $this->get(route('teknologi', ['q' => 'Robotika']))
+            ->assertOk()->assertSee('Belum Ada Artikel Ditemukan');
     }
 
     private function createTeknologiArticle(User $author, array $attributes = []): Article

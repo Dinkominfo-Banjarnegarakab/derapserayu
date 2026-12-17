@@ -138,10 +138,10 @@ class HomeReaderExperienceTest extends TestCase
             ->assertSee('aria-controls="forecastList"', false)
             ->assertSee('Lihat Detail 24 Jam')
             ->assertSee(route('weather.dieng'), false)
-            ->assertSee('Belum ada berita populer.')
-            ->assertSee('Belum ada artikel yang diterbitkan.')
+            ->assertSee('Belum ada artikel populer.')
+            ->assertSee('Belum ada artikel yang diterbitkan. Silakan kembali lagi nanti.')
             ->assertSee('Kategori akan tampil setelah artikel pertama diterbitkan.')
-            ->assertSee('Belum ada berita yang diterbitkan.');
+            ->assertSee('Belum ada artikel yang diterbitkan.</p>', false);
     }
 
     public function test_article_search_only_returns_matching_published_articles(): void
@@ -251,7 +251,7 @@ class HomeReaderExperienceTest extends TestCase
             ->assertOk()
             ->assertSee('Tentang Derap Serayu')
             ->assertSee('Banjarnegara')
-            ->assertSee('Membaca berita tidak perlu akun')
+            ->assertSee('Majalah Derap Serayu')
             ->assertSee(route('articles.index'), false)
             ->assertSee('aria-current="page"', false);
     }

@@ -2377,7 +2377,7 @@
                                     <ul class="guide-list">
                                         <li>Gunakan bahasa Indonesia yang baik, jelas, dan mudah dipahami.</li>
                                         <li>Pastikan nama orang, tempat, tanggal, angka, dan fakta ditulis secara akurat.</li>
-                                        <li>Untuk berita atau informasi faktual, gunakan sumber yang dapat dipercaya.</li>
+                                        <li>Untuk artikel atau informasi faktual, gunakan sumber yang dapat dipercaya.</li>
                                         <li>Bedakan fakta dan opini. Hindari informasi yang belum terverifikasi.</li>
                                         <li>Jangan menyalin tulisan orang lain tanpa izin atau mencantumkan sumber yang semestinya.</li>
                                         <li>Hormati privasi dan hindari konten yang mengandung fitnah, diskriminasi, atau ujaran kebencian.</li>

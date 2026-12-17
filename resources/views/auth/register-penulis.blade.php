@@ -321,7 +321,7 @@
                     rgba(3, 48, 68, .15)
                 ),
 
-                url('{{ $siteSettings['register_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['register_bg_image_path']) : asset('images/bg-dieng-register.jpg') }}');
+                url('{{ $siteSettings['register_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['register_bg_image_path']) : asset('images/bg-dieng-pembaca.jpg') }}');
 
             background-size: cover;
             background-position: center center;

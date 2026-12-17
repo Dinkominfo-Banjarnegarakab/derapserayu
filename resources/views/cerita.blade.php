@@ -446,7 +446,7 @@
             overflow: hidden;
 
             background:
-                url("{{ asset('images/bg-rambutgimbal-cerita.jpg') }}");
+                url("{{ asset('images/bg-ruwatan-cerita.jpg') }}");
 
             background-size: cover;
             background-position: center;
@@ -1425,7 +1425,7 @@
                     rgba(2,43,65,.94),
                     rgba(2,43,65,.30)
                 ),
-                url("{{ asset('images/bg-pemotongan-cerita.jpg') }}");
+                url("{{ asset('images/bg-kirab-budaya-cerita.jpg') }}");
 
             background-size: cover;
             background-position: center;
@@ -3001,9 +3001,10 @@
 
             <nav class="story-main-nav" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}">Beranda</a>
-                <a href="{{ route('articles.index') }}">Berita</a>
+                <a href="{{ route('articles.index') }}">Artikel</a>
                 <a href="{{ route('about') }}">Tentang Kami</a>
                 <a href="{{ route('galeri') }}">Galeri</a>
+                <a href="{{ route('komunitas') }}">Komunitas</a>
                 <details class="story-nav-dropdown current">
                     <summary><i class="fa-solid fa-water" aria-hidden="true"></i> Jelajahi <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                     <div class="story-nav-dropdown-menu">
@@ -3372,7 +3373,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">

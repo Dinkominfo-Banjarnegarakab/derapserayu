@@ -729,7 +729,7 @@ body {
             rgba(3,57,80,.62),
             rgba(3,57,80,.12)
         ),
-        url("{{ asset('images/bg-sikunir-home.jpg') }}")
+        url("{{ asset('images/bg-telaga-warna-hero.jpg') }}")
         center / cover no-repeat;
 
     color: white;
@@ -1111,7 +1111,7 @@ body {
             rgba(3,50,72,.05),
             rgba(3,50,72,.94)
         ),
-        url("{{ asset('images/bg-dieng-home.jpg') }}") /*Jelajahi Banjarnegara*/
+        url("{{ asset('images/bg-candi-arjuna-malam.jpg') }}") /*Jelajahi Banjarnegara*/
         center / cover no-repeat;
 
     color: white;
@@ -1664,7 +1664,7 @@ body {
     position: relative;
 
     background:
-        url("{{ asset('images/bg-berita.jpg') }}")
+        url("{{ asset('images/bg-artikel.jpg') }}")
         center / cover no-repeat;
 }
 
@@ -3326,7 +3326,7 @@ body {
 .explore-district-card {
     background:
         linear-gradient(180deg, rgba(3, 50, 72, .10), rgba(3, 50, 72, .95)),
-        url("{{ asset('images/bg-dieng-home.jpg') }}")
+        url("{{ asset('images/bg-candi-arjuna-malam.jpg') }}")
         center / cover no-repeat;
 }
 
@@ -3785,7 +3785,7 @@ body {
             </a>
 
             <a href="{{ route('articles.index') }}">
-                Berita
+                Artikel
             </a>
 
             <a href="{{ route('about') }}">
@@ -3794,6 +3794,10 @@ body {
 
             <a href="{{ route('galeri') }}">
                 Galeri
+            </a>
+
+            <a href="{{ route('komunitas') }}">
+                Komunitas
             </a>
 
             <details class="nav-dropdown">
@@ -3835,8 +3839,8 @@ body {
                     type="search"
                     name="q"
                     value="{{ old('q', request('q')) }}"
-                    placeholder="Cari berita, topik, atau kata kunci..."
-                    aria-label="Cari berita, topik, atau kata kunci"
+                    placeholder="Cari artikel, topik, atau kata kunci..."
+                    aria-label="Cari artikel, topik, atau kata kunci"
                     maxlength="100"
                 >
             </form>
@@ -3966,11 +3970,11 @@ body {
                             href="{{ route('articles.show', $featuredArticle->slug) }}"
                             class="hero-button"
                         >
-                            Baca Berita Unggulan
+                            Baca Artikel Unggulan
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     @else
-                        <a href="#berita" class="hero-button">
+                        <a href="#artikel" class="hero-button">
                             Baca Selengkapnya
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
@@ -4018,7 +4022,7 @@ body {
 
                     <h2>
                         <i class="fa-solid fa-fire"></i>
-                        Berita Populer
+                        Artikel Populer
                     </h2>
 
                     <a href="{{ route('articles.index') }}">
@@ -4071,7 +4075,7 @@ body {
                     @include('partials.article-actions')
                     </div>
                 @empty
-                    <p class="empty-news">Belum ada berita populer.</p>
+                    <p class="empty-news">Belum ada artikel populer.</p>
                 @endforelse
 
             </aside>
@@ -4089,7 +4093,7 @@ body {
                     </div>
 
                     <p class="explore-description">
-                        Temukan cerita, berita, da potensi lokal dari berbagai
+                        Temukan cerita, artikel, da potensi lokal dari berbagai
                         kecamatan dan desa di Banjarnegara.
                     </p>
                 </div>
@@ -4180,12 +4184,12 @@ body {
 
 
 {{-- =====================================================
-     BERITA TERBARU
+     ARTIKEL TERBARU
 ===================================================== --}}
 
 <section
     class="content-section"
-    id="berita"
+    id="artikel"
 >
 
     <div class="container">
@@ -4208,7 +4212,7 @@ body {
                         ></i>
 
                         <h2>
-                            Berita Terbaru
+                            Artikel Terbaru
                         </h2>
 
                         <div class="section-title-line"></div>
@@ -4244,7 +4248,7 @@ body {
 
                     <h2>
                         <i class="fa-solid fa-shuffle"></i>
-                        Berita Random
+                        Artikel Random
                     </h2>
 
                     <a href="{{ route('articles.index') }}">
@@ -4296,7 +4300,7 @@ body {
                     @include('partials.article-actions')
                     </div>
                 @empty
-                    <p class="empty-news">Belum ada berita yang diterbitkan.</p>
+                    <p class="empty-news">Belum ada artikel yang diterbitkan.</p>
                 @endforelse
 
             </aside>
@@ -4803,7 +4807,7 @@ body {
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('galeri') }}">

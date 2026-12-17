@@ -202,7 +202,7 @@
         /* ================= MAIN ================= */
 
         .main {
-            min-height: calc(100vh - 124px);
+            min-height: 100vh;
 
             padding: 65px 7%;
 
@@ -789,94 +789,6 @@
 
 <body class="auth-page">
 
-    <!-- ================= TOP BAR ================= -->
-
-    <div class="topbar">
-
-        <div class="top-left">
-
-            <span>
-                <i class="fa-solid fa-location-dot"></i>
-                Banjarnegara
-            </span>
-
-            <span>
-                <i class="fa-solid fa-cloud-sun"></i>
-                24°C
-            </span>
-
-            <span>
-                Selasa, 6 Oktober 2026
-            </span>
-
-        </div>
-
-        <div class="top-right">
-
-            <a href="#">PPID</a>
-            <a href="#">Layanan Publik</a>
-            <a href="#">Kontak</a>
-
-            <a href="#">
-                <i class="fa-brands fa-facebook-f"></i>
-            </a>
-
-            <a href="#">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================= NAVBAR ================= -->
-
-    <nav class="navbar">
-
-        <a href="/" class="brand">
-
-            <img
-                src="{{ asset('images/logo-derap-serayu.png') }}"
-                alt="{{ $siteSettings['site_name'] }}"
-            >
-
-            <div class="brand-text">
-
-                <strong>Derap Serayu</strong>
-
-                <span>
-                    Media Informasi Banjarnegara
-                </span>
-
-            </div>
-
-        </a>
-
-
-        <div class="nav-menu">
-
-            <a href="/">Beranda</a>
-            <a href="#">Berita</a>
-            <a href="#">Cerita</a>
-            <a href="#">Jelajah</a>
-
-        </div>
-
-
-        <div style="display:flex; align-items:center; gap:12px;">
-
-            @include('partials.search-box')
-
-            <button class="menu-btn">
-                Menu
-            </button>
-
-        </div>
-
-    </nav>
-
-
     <!-- ================= MAIN ================= -->
 
     <main class="main">
@@ -999,7 +911,7 @@
                     </small>
 
                     <strong>
-                        annisa******@gmail.com
+                        {{ $maskedEmail ?? ($email ?? 'alamat email Anda') }}
                     </strong>
 
                 </div>

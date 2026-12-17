@@ -242,7 +242,7 @@
                     rgba(3, 48, 68, .20),
                     rgba(3, 48, 68, .06)
                 ),
-                url('{{ $siteSettings['register_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['register_bg_image_path']) : asset('images/bg-kawahsikidang-login.jpg') }}');
+                url('{{ $siteSettings['register_bg_image_path'] ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings['register_bg_image_path']) : asset('images/bg-kawahsikidang-daftar.jpg') }}');
 
             background-size: cover;
 

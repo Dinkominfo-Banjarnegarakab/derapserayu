@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'legacy_source',
     'legacy_id',
     'user_id',
+    'community_id',
     'title',
     'slug',
     'summary',
@@ -66,6 +67,11 @@ class Article extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class);
     }
 
     public function likes(): HasMany

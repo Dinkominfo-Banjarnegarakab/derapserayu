@@ -127,6 +127,21 @@ class LegacyArticleMigrationTest extends TestCase
         $this->assertSame('legacy-1', $article->legacy_id);
         $this->assertSame(500, mb_strlen($article->summary));
         Storage::disk('public')->assertExists($mediaPath);
+
+        $other = $author->articles()->create([
+            'title' => 'Artikel Baru',
+            'slug' => 'artikel-baru',
+            'summary' => 'Ringkasan.',
+            'category' => 'Artikel',
+            'status' => 'draft',
+            'author_name' => $author->name,
+        ]);
+        $this->artisan('legacy:rollback-articles', ['--force' => true, '--delete-media' => true])
+            ->assertSuccessful();
+
+        $this->assertModelMissing($article);
+        $this->assertModelExists($other);
+        Storage::disk('public')->assertMissing($mediaPath);
     }
 
     public function test_public_article_renders_sanitized_inline_html(): void

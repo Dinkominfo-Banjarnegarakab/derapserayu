@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Pedoman Media Siber | {{ $siteSettings['site_name'] }}</title>
-    <meta name="description" content="Pedoman media siber Derap Serayu tentang akurasi informasi, verifikasi, koreksi berita, hak jawab, dan pengelolaan konten.">
+    <meta name="description" content="Pedoman media siber Derap Serayu tentang akurasi informasi, verifikasi, koreksi artikel, hak jawab, dan pengelolaan konten.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1553,7 +1553,7 @@
                 </a>
 
                 <a href="{{ route('articles.index') }}">
-                    Berita
+                    Artikel
                 </a>
 
                 <a href="{{ route('about') }}">
@@ -1562,6 +1562,10 @@
 
                 <a href="{{ route('galeri') }}">
                     Galeri
+                </a>
+
+                <a href="{{ route('komunitas') }}">
+                    Komunitas
                 </a>
 
                 <details class="nav-dropdown">
@@ -1603,8 +1607,8 @@
                         type="search"
                         name="q"
                         value="{{ old('q', request('q')) }}"
-                        placeholder="Cari berita, topik, atau kata kunci..."
-                        aria-label="Cari berita, topik, atau kata kunci"
+                        placeholder="Cari artikel, topik, atau kata kunci..."
+                        aria-label="Cari artikel, topik, atau kata kunci"
                         maxlength="100"
                     >
                 </form>
@@ -1702,7 +1706,7 @@
             <h1>Pedoman Media <span>Siber</span></h1>
 
             <p class="hero-description">
-                Prinsip penyajian informasi, akurasi berita, koreksi,
+                Prinsip penyajian informasi, akurasi artikel, koreksi,
                 dan tanggung jawab editorial untuk menjaga kepercayaan
                 pembaca Derap Serayu.
             </p>
@@ -1788,7 +1792,7 @@
 
                 <p>
                     Informasi perlu diperiksa berdasarkan sumber yang relevan
-                    dan dapat dipertanggungjawabkan. Konteks berita harus
+                    dan dapat dipertanggungjawabkan. Konteks artikel harus
                     diperhatikan agar pembaca memperoleh pemahaman yang utuh.
                 </p>
             </article>
@@ -1912,7 +1916,7 @@
                 <strong>Catatan:</strong> Halaman ini merupakan draf pedoman
                 umum untuk Derap Serayu. Sesuaikan dengan proses editorial
                 yang benar-benar diterapkan oleh pengelola. Apabila situs
-                menerbitkan berita jurnalistik, tinjau dan lengkapi pedoman
+                menerbitkan artikel jurnalistik, tinjau dan lengkapi pedoman
                 berdasarkan ketentuan media siber dan peraturan yang berlaku
                 sebelum dipublikasikan.
             </p>
@@ -2045,7 +2049,7 @@
                     </a>
 
                     <a href="{{ route('articles.index') }}">
-                        Berita
+                        Artikel
                     </a>
 
                 </div>

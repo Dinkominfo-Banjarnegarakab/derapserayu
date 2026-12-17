@@ -41,7 +41,7 @@ class InformationPageController extends Controller
                     ],
                     [
                         'heading' => 'Informasi dan perubahan',
-                        'body' => 'Isi berita dan informasi dapat diperbarui. Jika menemukan informasi yang perlu ditinjau, sampaikan melalui kanal kontak resmi Pemerintah Kabupaten Banjarnegara.',
+                        'body' => 'Isi artikel dan informasi dapat diperbarui. Jika menemukan informasi yang perlu ditinjau, sampaikan melalui kanal kontak resmi Pemerintah Kabupaten Banjarnegara.',
                     ],
                 ],
             ],

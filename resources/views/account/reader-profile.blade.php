@@ -1012,9 +1012,10 @@
 
             <nav class="main-nav" id="mainNavigation" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}">Beranda</a>
-                <a href="{{ route('articles.index') }}">Berita</a>
+                <a href="{{ route('articles.index') }}">Artikel</a>
                 <a href="{{ route('about') }}">Tentang Kami</a>
                 <a href="{{ route('galeri') }}">Galeri</a>
+                <a href="{{ route('komunitas') }}">Komunitas</a>
                 <details class="nav-dropdown">
                     <summary>
                         <i class="fa-solid fa-water" aria-hidden="true"></i>
@@ -1038,7 +1039,7 @@
                     <button type="submit" aria-label="Cari artikel">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     </button>
-                    <input type="search" name="q" placeholder="Cari berita atau topik..." aria-label="Cari berita atau topik" maxlength="100">
+                    <input type="search" name="q" placeholder="Cari artikel atau topik..." aria-label="Cari artikel atau topik" maxlength="100">
                 </form>
             </div>
 
@@ -1207,7 +1208,7 @@
                     <h2>Jelajahi</h2>
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('about') }}">Tentang Kami</a>
-                    <a href="{{ route('articles.index') }}">Berita</a>
+                    <a href="{{ route('articles.index') }}">Artikel</a>
                 </div>
 
                 <div class="footer-column">

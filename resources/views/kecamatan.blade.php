@@ -319,7 +319,7 @@
                     <i class="fa-solid fa-map-location-dot"></i><span>Jelajahi Kecamatan</span>
                 </a>
                 <a class="reader-district-link" href="{{ route('articles.index') }}">
-                    <i class="fa-regular fa-newspaper"></i><span>Berita</span>
+                    <i class="fa-regular fa-newspaper"></i><span>Artikel</span>
                 </a>
                 <a class="reader-district-link" href="{{ route('pembaca.saved.index') }}">
                     <i class="fa-regular fa-bookmark"></i><span>Artikel Tersimpan</span>

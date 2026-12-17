@@ -8,9 +8,9 @@ use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\ArticleInteractionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CeritaController;
+use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\EditorDashboardController;
 use App\Http\Controllers\GaleriController;
-use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HumorController;
 use App\Http\Controllers\InformationPageController;
@@ -76,12 +76,6 @@ Route::post('/login', [AuthController::class, 'storeLogin'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
-Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])
-    ->middleware(['guest', 'throttle:10,1'])
-    ->name('google.redirect');
-Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
-    ->middleware(['guest', 'throttle:10,1'])
-    ->name('google.callback');
 Route::post('/daftar/penulis', [AuthController::class, 'registerWriter'])
     ->middleware('guest')
     ->name('register.penulis.store');
@@ -149,6 +143,11 @@ Route::get('/opini', [OpiniController::class, 'index'])
 Route::get('/sosok', [SosokController::class, 'index'])
     ->name('sosok');
 
+Route::get('/komunitas', [CommunityController::class, 'publicIndex'])
+    ->name('komunitas');
+Route::get('/komunitas/{community:slug}', [CommunityController::class, 'show'])
+    ->name('komunitas.show');
+
 Route::get('/sudut-kota', [SudutKotaController::class, 'index'])
     ->name('sudut-kota');
 
@@ -189,6 +188,9 @@ Route::middleware(['auth', 'role:writer'])->prefix('penulis')->name('penulis.')-
     Route::get('/artikel/{article}/dokumen', [PenulisArtikelController::class, 'downloadDocument'])->name('articles.document');
     Route::put('/artikel/{article}', [PenulisArtikelController::class, 'update'])->name('articles.update');
     Route::delete('/artikel/{article}', [PenulisArtikelController::class, 'destroy'])->name('articles.destroy');
+    Route::get('/komunitas', [CommunityController::class, 'writerIndex'])->name('komunitas.index');
+    Route::post('/komunitas', [CommunityController::class, 'store'])->name('komunitas.store');
+    Route::delete('/komunitas/{community}', [CommunityController::class, 'destroy'])->name('komunitas.destroy');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -207,6 +209,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/artikel/{article}/terbitkan', [AdminArtikelController::class, 'publish'])->name('articles.publish');
     Route::post('/artikel/{article}/tolak', [AdminArtikelController::class, 'reject'])->name('articles.reject');
     Route::get('/artikel/{article}/dokumen', [AdminArtikelController::class, 'downloadDocument'])->name('articles.document');
+    Route::get('/komunitas', [CommunityController::class, 'manageIndex'])->name('komunitas.index');
+    Route::post('/komunitas', [CommunityController::class, 'store'])->name('komunitas.store');
+    Route::patch('/komunitas/{community}/setujui', [CommunityController::class, 'approve'])->name('komunitas.approve');
+    Route::patch('/komunitas/{community}/tolak', [CommunityController::class, 'reject'])->name('komunitas.reject');
+    Route::delete('/komunitas/{community}', [CommunityController::class, 'destroy'])->name('komunitas.destroy');
 });
 
 Route::middleware('auth')->group(function () {
@@ -243,4 +250,9 @@ Route::middleware(['auth', 'role:editor'])
         Route::patch('/artikel/{article}/revisi', [EditorDashboardController::class, 'requestRevision'])
             ->name('articles.revision');
 
+        Route::get('/komunitas', [CommunityController::class, 'manageIndex'])->name('komunitas.index');
+        Route::post('/komunitas', [CommunityController::class, 'store'])->name('komunitas.store');
+        Route::patch('/komunitas/{community}/setujui', [CommunityController::class, 'approve'])->name('komunitas.approve');
+        Route::patch('/komunitas/{community}/tolak', [CommunityController::class, 'reject'])->name('komunitas.reject');
+        Route::delete('/komunitas/{community}', [CommunityController::class, 'destroy'])->name('komunitas.destroy');
     });

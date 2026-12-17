@@ -1146,7 +1146,7 @@
             </section>
 
             <!-- FOOTER -->
-            <footer class="footer">
+            <footer class="footer admin-workspace-footer">
 
                 <span>
                     © {{ date('Y') }}

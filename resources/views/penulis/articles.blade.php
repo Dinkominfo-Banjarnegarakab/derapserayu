@@ -2174,7 +2174,7 @@
             </div>
 
             {{-- FOOTER --}}
-            <footer class="footer">
+            <footer class="footer admin-workspace-footer">
                 <div>
                     <strong>Derap Serayu</strong>
                     · Media Informasi Banjarnegara

@@ -26,11 +26,17 @@ class PublicArtikelController extends Controller
         ]);
         $searchTerm = trim($validated['q'] ?? '');
         $category = trim($validated['category'] ?? '');
+        if (in_array($category, ['Artikel', 'Berita'], true)) {
+            $category = 'Artikel';
+        }
         $kecamatan = trim($validated['kecamatan'] ?? '');
 
         $articles = Article::where('status', 'published')
             ->withCount(['likes', 'comments'])
-            ->when($category !== '', fn (Builder $query) => $query->where('category', $category))
+            ->when($category !== '', fn (Builder $query) => $query->whereIn(
+                'category',
+                $category === 'Artikel' ? ['Artikel', 'Berita'] : [$category],
+            ))
             ->when($kecamatan !== '', fn (Builder $query) => $query->where('kecamatan', $kecamatan))
             ->when($searchTerm !== '', fn (Builder $query) => $query->search($searchTerm))
             ->latest('published_at')
@@ -67,6 +73,9 @@ class PublicArtikelController extends Controller
         $isLiked = auth()->check()
             && $article->likes()->where('user_id', auth()->id())->exists();
         $articleContent = $sanitizer->sanitize($article->content);
+        if (trim(strip_tags($articleContent)) === '' && ! str_contains($articleContent, '<img ')) {
+            $articleContent = '';
+        }
 
         return view('articles.show', compact(
             'article',
